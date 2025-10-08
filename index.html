@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ontdek ze allemaal</title>
+  <link rel="preload" href="animalcards/backside.png" as="image" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./">🐾 Ontdek ze allemaal</a>
+      <nav aria-label="Hoofdnavigatie">
+        <ul class="nav">
+          <li><a href="./">Spel</a></li>
+          <li><a href="#uitleg">Uitleg</a></li>
+          <li><a href="#score">Score</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game">
+      <div class="columns">
+        <div class="left">
+          <h2 class="h">Stapel</h2>
+          <div id="stapel" aria-live="polite" aria-label="Stapel dierenkaarten"></div>
+          <div class="actions"><button id="herstart" type="button">Herstart spel</button></div>
+        </div>
+
+        <div class="right">
+          <h2 class="h">Babydieren</h2>
+          <div id="babykaarten" aria-label="Koppel het volwassen dier aan het juiste babydier"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uitleg" class="panel">
+      <h2>Hoe werkt het?</h2>
+      <ol>
+        <li>Klik op de bovenste kaart in de stapel om ’m om te draaien.</li>
+        <li>Sleep of klik de kaart naar het juiste babydier in de 3×3 grid.</li>
+        <li>Na 9 matches kun je het spel herstarten.</li>
+      </ol>
+    </section>
+
+    <section id="score" class="panel">
+      <h2>Score</h2>
+      <p>Tijd: <span id="timer">00:00</span> — Matches: <span id="matches">0 / 9</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ontdek ze allemaal • Gemaakt voor oefendoeleinden</p>
+      <nav aria-label="Footernavigatie">
+        <ul class="footernav">
+          <li><a href="#uitleg">Uitleg</a></li>
+          <li><a href="#score">Score</a></li>
+          <li><a href="./">Terug naar boven</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

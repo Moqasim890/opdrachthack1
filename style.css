@@ -1,0 +1,107 @@
+:root{
+  --bg:#0f2a4b;
+  --paper:#f6f0e5;
+  --ink:#1b1b1b;
+  --brand:#d6a56a;
+  --shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+
+  /* background image lives next to index.html */
+  background-color:var(--bg);
+  background-image:url("bg-pattern-tile.jpg");
+  background-repeat:repeat;
+}
+
+/* layout */
+.container{width:min(1100px,92vw); margin-inline:auto;}
+.game{padding-block:24px;}
+.columns{display:grid; grid-template-columns:320px 1fr; gap:40px;}
+.h{margin:0 0 10px 0; font-size:18px; color:#fff;}
+.panel{
+  margin-top:24px; background:#ffffffc0; backdrop-filter:blur(3px);
+  border-radius:14px; padding:16px; box-shadow:var(--shadow);
+}
+
+/* header */
+.site-header{background:#0c213f; color:#fff; position:sticky; top:0; z-index:100; box-shadow:var(--shadow)}
+.site-header .container{display:flex; align-items:center; justify-content:space-between; padding:12px 16px;}
+.brand{color:#fff; text-decoration:none; font-weight:700; letter-spacing:.2px;}
+.nav{list-style:none; display:flex; gap:18px; padding:0; margin:0;}
+.nav a{color:#dfe9ff; text-decoration:none; padding:6px 10px; border-radius:8px;}
+.nav a:hover{background:#163563; color:#fff}
+
+/* footer */
+.site-footer{margin-top:48px; background:#0c213f; color:#c9d6ff;}
+.site-footer .container{display:flex; gap:16px; align-items:center; justify-content:space-between; padding:16px;}
+.footernav{list-style:none; display:flex; gap:16px; padding:0; margin:0;}
+.footernav a{color:#c9d6ff; text-decoration:none;}
+.footernav a:hover{color:#fff}
+
+/* Stapel (links) — één zichtbare kaart */
+#stapel{
+  position:relative; width:200px; height:260px; border-radius:12px;
+  background:#ffffffc0; box-shadow:var(--shadow);
+  overflow:hidden; display:flex; align-items:center; justify-content:center;
+}
+
+/* Flip card (3D) */
+.kaart{
+  position:absolute; width:160px; height:240px; perspective:800px;
+  transform:rotate(calc(var(--rot)*1deg));
+  transition:transform .25s ease, translate .25s ease, opacity .4s;
+  cursor:pointer; opacity:0; pointer-events:none;        /* hidden by default */
+}
+.kaart.top{ opacity:1; pointer-events:auto; }             /* only top card active */
+
+.kaart-inner{
+  position:relative; width:100%; height:100%;
+  transform-style:preserve-3d; transition:transform .6s;
+}
+.kaart.open .kaart-inner{ transform:rotateY(180deg); }
+
+.kaart-front,.kaart-back{
+  position:absolute; inset:0; backface-visibility:hidden;
+  border-radius:10px; box-shadow:var(--shadow);
+}
+.kaart-front{ transform:rotateY(180deg); }
+.kaart-front img,.kaart-back img{ width:100%; height:auto; border-radius:10px; display:block; }
+
+/* baby grid (rechts) */
+#babykaarten{
+  display:grid; grid-template-columns:repeat(3,180px); gap:26px; align-content:start;
+}
+.baby{
+  width:180px; height:240px; border-radius:12px; background:var(--paper);
+  display:grid; place-items:center; box-shadow:var(--shadow);
+  outline:2px solid transparent;
+}
+.baby img{ width:150px; height:auto; display:block; }
+.baby.drop-ok{ outline-color:#69b16d; }
+
+/* buttons */
+.actions{margin-top:12px}
+button{
+  appearance:none; border:0; background:var(--brand); color:#2a210f; font-weight:600;
+  padding:10px 14px; border-radius:10px; cursor:pointer; box-shadow:var(--shadow);
+}
+button:hover{filter:brightness(.95)}
+
+/* responsive */
+@media (max-width:800px){
+  .columns{grid-template-columns:1fr; justify-items:center}
+  #babykaarten{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
+/* Hide & disable baby grid until a card is flipped */
+#babykaarten.hidden{
+  pointer-events:none;     /* block clicks/drag */
+  filter:opacity(0);       /* visually hidden */
+  transition:filter .25s ease;
+}
+#babykaarten{ filter:opacity(1); }
